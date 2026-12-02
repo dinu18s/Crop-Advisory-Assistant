@@ -1,0 +1,158 @@
+{
+  "info": {
+    "name": "NexusOps AI - Agentic Operations API Collection",
+    "description": "Postman/Bruno Collection for testing NexusOps AI backend endpoints (JWT auth, missions, scenarios, HITL approvals, telemetry, and system stats).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000",
+      "type": "string"
+    },
+    {
+      "key": "jwtToken",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "System Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/health",
+          "host": ["{{baseUrl}}"],
+          "path": ["health"]
+        }
+      }
+    },
+    {
+      "name": "Auth - Login as Admin",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"admin@nexusops.ai\",\n  \"password\": \"password123\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/auth/login",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "auth", "login"]
+        }
+      }
+    },
+    {
+      "name": "Auth - Get Current Profile",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{jwtToken}}" }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/auth/me",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "auth", "me"]
+        }
+      }
+    },
+    {
+      "name": "Agents - List Active Squad",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/agents",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "agents"]
+        }
+      }
+    },
+    {
+      "name": "System - Get Stats & MTTR",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/system/stats",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "system", "stats"]
+        }
+      }
+    },
+    {
+      "name": "Missions - Launch Pre-built Scenario",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{jwtToken}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/missions/scenarios/payment-outage",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "missions", "scenarios", "payment-outage"]
+        }
+      }
+    },
+    {
+      "name": "Missions - Create Custom Mission",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{jwtToken}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Resolve Kafka Partition Lag on Inventory Worker\",\n  \"description\": \"Diagnose consumer thread deadlock and execute rebalance on Kafka partition 3.\",\n  \"category\": \"operations\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/missions",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "missions"]
+        }
+      }
+    },
+    {
+      "name": "Missions - Submit Human-in-the-Loop Decision",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{jwtToken}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"decision\": \"APPROVED\",\n  \"comment\": \"Approved after verifying with on-call lead.\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/missions/msn_sample/hitl-action",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "missions", "msn_sample", "hitl-action"]
+        }
+      }
+    },
+    {
+      "name": "System - Get Audit Logs",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/system/audit-logs",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "system", "audit-logs"]
+        }
+      }
+    }
+  ]
+}
